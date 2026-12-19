@@ -1,0 +1,42 @@
+---
+layout: page
+title: Stream
+description: "Links worth keeping: discussions, videos, music, and other things I come across."
+permalink: /stream/
+---
+{% assign entries = site.data.stream | sort: 'date' | reverse %}
+<ol class="stream" aria-label="Saved links, newest first">
+  {% for entry in entries %}
+  {% assign domain = entry.url | remove: 'https://' | remove: 'http://' | split: '/' | first %}
+  <li class="stream-item">
+    <article class="stream-entry">
+      <header>
+        <p class="stream-meta"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%B %-d, %Y' }}</time><span aria-hidden="true"> · </span>{{ entry.source | default: domain | escape }}</p>
+        <h2><a href="{{ entry.url | escape }}">{{ entry.title | escape }}</a></h2>
+      </header>
+      {% if entry.description %}<p class="stream-description">{{ entry.description | escape }}</p>{% endif %}
+      <p class="stream-domain">{{ domain | escape }}</p>
+      {% if entry.image %}
+      <a class="stream-preview" href="{{ entry.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Open {{ entry.title | escape }} (opens in a new tab)">
+        <img class="stream-image" src="{{ entry.image | escape }}" alt="{{ entry.image_alt | default: '' | escape }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      </a>
+      {% endif %}
+      {% if entry.youtube_id %}
+      <details class="stream-player">
+        <summary>Watch video</summary>
+        <iframe class="stream-video" src="https://www.youtube-nocookie.com/embed/{{ entry.youtube_id | uri_escape }}" title="{{ entry.title | escape }} — YouTube video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </details>
+      {% elsif entry.spotify_id %}
+      {% assign spotify_type = entry.spotify_type | default: 'track' %}
+      {% assign spotify_types = 'track,album,playlist,episode,show' | split: ',' %}
+      {% if spotify_types contains spotify_type %}
+      <details class="stream-player">
+        <summary>Listen on Spotify</summary>
+        <iframe class="stream-spotify" src="https://open.spotify.com/embed/{{ spotify_type }}/{{ entry.spotify_id | uri_escape }}" title="{{ entry.title | escape }} — Spotify player" height="352" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </details>
+      {% endif %}
+      {% endif %}
+    </article>
+  </li>
+  {% endfor %}
+</ol>

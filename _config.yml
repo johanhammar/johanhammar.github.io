@@ -30,6 +30,8 @@ author:
 navigation:
   - title: Now
     url: /now/
+  - title: Stream
+    url: /stream/
   - title: Uses
     url: /uses/
   - title: Books
@@ -45,6 +47,7 @@ exclude:
   - Gemfile.lock
   - mise.toml
   - README.md
+  - scripts
   - vendor
 
 plugins:

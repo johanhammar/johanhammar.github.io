@@ -84,6 +84,53 @@ do not contact Goodreads.
 Shelf selection is in `_data/bookshelves.yml`; add a new year there when needed.
 Each shelf gets its own widget ID.
 
+## Stream
+
+The [Stream](/stream/) is a newest-first timeline of saved links. Add entries to
+`_data/stream.yml`; `date` is the day you saved the link, not its publication date.
+Any HTTPS link works. Supply a title and optionally a source, description, and
+preview image (for example, the page's Open Graph image). Metadata is kept in the
+entry, so no API key, scraping service, or browser-side metadata request is needed.
+
+Add entries with the small Python CLI (run it on the host, not in the read-only
+Docker preview; it uses only the standard library):
+
+```sh
+./scripts/add-stream-entry.py https://example.com/some-link
+```
+
+It prompts for any missing fields; pressing Enter accepts fetched metadata or
+a suggested value. The CLI fetches Open Graph title, description, and preview
+image when available, detects YouTube and Spotify IDs from their URLs, infers
+the source label, defaults the date to today, and refuses duplicate URLs.
+Useful options include `--fetch-metadata`, `--no-fetch-metadata`, `--date`,
+`--title`, `--description`, `--image`, `--youtube-id`, `--spotify-id`,
+`--spotify-type`, and `--dry-run`. Run `--help` for the full list. For
+a non-interactive entry, supply the required fields with `--yes`, for example:
+
+```sh
+./scripts/add-stream-entry.py --yes --fetch-metadata https://example.com/some-link
+```
+
+```yaml
+- date: "2026-12-19"
+  title: "A useful discussion"
+  url: https://github.com/orgs/community/discussions/214623
+  source: GitHub Discussion
+  description: "A short summary of why this is worth keeping."
+  image: https://example.com/preview.jpg # optional; omit if unavailable
+```
+
+For YouTube videos, add `youtube_id: VIDEO_ID`. For Spotify, add
+`spotify_id: TRACK_ID` and optionally `spotify_type` (defaults to `track`;
+also supports `album`, `playlist`, `episode`, and `show`). Use the actual video
+or Spotify ID from the URL, and keep `url` as the normal share link. These fields
+add an expandable embedded player; YouTube uses its privacy-enhanced domain.
+
+Images and players come from their respective providers and may be blocked by
+privacy settings. Titles, descriptions, and original links remain readable
+without JavaScript or working previews. No images or players are required.
+
 ## Deployment
 
 GitHub Pages continues to build this repository with Jekyll. Push only when you
