@@ -8,9 +8,9 @@ I have always enjoyed reading about other peoples setups. Sites like [/uses](htt
 
 ## Hardware
 
-* Dell XPX "13 9370 running Ubuntu 22.10
+* Dell XPX "13 9320 running Pop! OS 26.4
 
-* Mac Mini 2010 Running Ubuntu Server 22.04
+* Intel Nuc Running Ubuntu Server 26.04
 
 * [Marshall Major IV Bluetooth headphones](https://www.marshallheadphones.com/us/en/major-iv.html)
 
@@ -30,13 +30,13 @@ I have always enjoyed reading about other peoples setups. Sites like [/uses](htt
 
 ## Software
 
-* Pop!_OS 22.04 LTS
+* Pop!_OS 26.04 LTS
 
-* I use [Vim](https://www.vim.org/) or [VSCode](https://code.visualstudio.com/) when editing files. I'm still using [Eclipse](https://www.eclipse.org/) ([Spring Tools Suite](https://spring.io/tools)) for Java development
+* I use [Neovim](https://neovim.io/) or [VSCode](https://code.visualstudio.com/) when editing files. 
 
 * [Tilix](https://gnunn1.github.io/tilix-web/) is great but [Windows Terminal](https://docs.microsoft.com/en-us/windows/terminal/) is probably the one I like the most across the environments I use
 
-* [Joplin](https://joplinapp.org/) is my goto notes application
+* [Obsidian](https://obsidian.md) is my goto notes application
 
 ## Dotfiles
 
