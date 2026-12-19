@@ -10,8 +10,8 @@ title: Johan Hammar
 email: johan.hammar@gmail.com
 description: 
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://www.johanhammar.se"
-enforce_ssl: "www.johanhammar.se"
+url: "https://johanhammar.se"
+enforce_ssl: "johanhammar.se"
 twitter_username: johanh
 mastodon_username: "@johanhammar"
 github_username:  johanhammar
