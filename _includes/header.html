@@ -1,6 +1,9 @@
 <header class="site-header">
   <div class="wrapper header-inner">
-    <a class="site-title" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title | escape }}</a>
+    <a class="site-title" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
+      <img class="site-mark" src="{{ '/public/favicon.svg' | relative_url }}" alt="" width="24" height="24">
+      <span>{{ site.title | escape }}</span>
+    </a>
     <nav class="site-nav" aria-label="Main navigation">
       {% for item in site.navigation %}
       <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
