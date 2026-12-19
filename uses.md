@@ -1,14 +1,15 @@
 ---
 layout: page
-title: /Uses
+title: Uses
+description: "The hardware, software, and small tools in my everyday setup."
 permalink: /uses/
 ---
 
-I have always enjoyed reading about other peoples setups. Sites like [/uses](https://uses.tech/) and [uses this](https://usesthis.com/) is great for inspiration.
+I’ve always enjoyed reading about other people’s setups. Sites like [/uses](https://uses.tech/) and [Uses This](https://usesthis.com/) are great sources of inspiration. Here’s mine.
 
 ## Hardware
 
-* Dell XPX "13 9320 running Pop! OS 26.4
+* Dell XPS 13 9320 running Pop! OS 26.4
 
 * Intel Nuc Running Ubuntu Server 26.04
 
@@ -36,9 +37,9 @@ I have always enjoyed reading about other peoples setups. Sites like [/uses](htt
 
 * [Tilix](https://gnunn1.github.io/tilix-web/) is great but [Windows Terminal](https://docs.microsoft.com/en-us/windows/terminal/) is probably the one I like the most across the environments I use
 
-* [Obsidian](https://obsidian.md) is my goto notes application
+* [Obsidian](https://obsidian.md) is my go-to notes application
 
 ## Dotfiles
 
-* My dotfiles can be found at [https://github.com/johanhammar/dotfiles/](https://github.com/johanhammar/dotfiles/)
+* The configuration behind my setup lives in [my dotfiles repository](https://github.com/johanhammar/dotfiles/).
 

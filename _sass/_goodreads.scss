@@ -1,16 +1,16 @@
+.bookshelf { margin-top: 3rem; }
+.bookshelf-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1.5rem; }
+.bookshelf-heading h2 { margin: 0; }
+.bookshelf-heading > a { font-size: 0.8rem; }
 .gr_grid_container {
-    /* customize grid container div here. eg: width: 500px; */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  gap: 1.5rem 1rem;
 }
-
 .gr_grid_book_container {
-    /* customize book cover container div here */
-    float: left;
-    width: 98px;
-    height: 160px;
-    padding: 0px 0px;
-    overflow: hidden;
-}
-
-.goodreads_link {
-    text-decoration: none;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  height: 160px;
+  img { width: auto; max-width: 100%; max-height: 150px; object-fit: contain; }
 }

@@ -1,16 +1,13 @@
 <footer class="site-footer">
-
   <div class="wrapper">
-
-    <div class="footer-col-wrapper">
-      <div class="footer-col">
-        <ul class="contact-list">
-          <li>© 2025 Johan Hammar - <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-        </ul>
-      </div>
-
+    <div class="footer-inner">
+      <p>© {{ site.time | date: '%Y' }} {{ site.title | escape }}</p>
+      <ul class="footer-links" aria-label="Elsewhere">
+        <li><a href="mailto:{{ site.email }}">Email</a></li>
+        <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
+        <li><a rel="me" href="https://mastodon.social/{{ site.mastodon_username }}">Mastodon</a></li>
+        <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+      </ul>
     </div>
-
   </div>
-
 </footer>

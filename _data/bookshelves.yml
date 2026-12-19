@@ -1,0 +1,19 @@
+# IDs must match your Goodreads shelf names.
+- id: currently-reading
+  title: Currently reading
+- id: "2027"
+  title: Read in 2027
+- id: "2026"
+  title: Read in 2026
+- id: "2025"
+  title: Read in 2025
+- id: "2024"
+  title: Read in 2024
+- id: "2023"
+  title: Read in 2023
+- id: "2022"
+  title: Read in 2022
+- id: "2021"
+  title: Read in 2021
+- id: "2020"
+  title: Read in 2020

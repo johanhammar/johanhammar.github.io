@@ -1,57 +1,35 @@
 ---
 layout: default
+description: "Johan Hammar, a software engineer in Sweden. Notes on platform engineering, home automation, and things I learn along the way."
 ---
-
 <div class="home">
-
-  <h1 class="page-heading">:wave: Hello </h1>
-
-  <div class="">
-    <p>I'm Johan Hammar, a software engineer from Sweden.</p>
-
-    <p>Follow me 
-
-    {% if site.twitter_username %}
-    <a href="https://twitter.com/{{ site.twitter_username }}"><span class="icon icon--twitter">{% include twitter.svg %}</span></a>
-    {% endif %}
-
-    {% if site.mastodon_username %}
-    <a rel="me" href="https://mastodon.social/{{ site.mastodon_username }}"><span class="icon icon--mastodon">{% include mastodon.svg %}</span></a>
-    {% endif %}
-
-    {% if site.linkedin_username %}
-    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}"><span class="icon icon--linkedin">{% include linkedin.svg %}</span></a>
-    {% endif %}
-
-    {% if site.github_username %}
-    <a href="https://www.github.com/{{ site.github_username }}"><span class="icon icon--github">{% include github.svg %}</span></a>
-    {% endif %}
-
-    {% if site.dev_username %}
-    <a href="https://www.dev.to/{{ site.dev_username }}"><span class="icon icon--dev">{% include dev.svg %}</span></a>
-    {% endif %}
-
-    {% if site.goodreads_username %}
-    <a href="https://www.goodreads.com/{{ site.goodreads_username }}"><span class="icon icon--goodreads">{% include goodreads.svg %}</span></a>
-    {% endif %}
-    </p>
-
-  </div>
-
-  <h2 class="page-heading">Posts</h2>
-
-  <ul class="post-list">
-    {% for post in site.posts %}
+  <section class="intro" aria-labelledby="hello">
+    <h1 id="hello">Hi, I’m Johan.</h1>
+    <p class="lead">A software engineer in Sweden, interested in platform engineering, home automation, and making technology useful.</p>
+    <p>These are my notes on things I build, use, and learn.</p>
+    <ul class="intro-links">
+      <li><a href="{{ '/now/' | relative_url }}">What I’m doing now</a></li>
+      <li><a href="{{ '/uses/' | relative_url }}">My setup</a></li>
+      <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
+    </ul>
+  </section>
+  <section id="writing" aria-labelledby="writing-heading">
+    <div class="section-heading">
+      <h2 id="writing-heading">Writing</h2>
+      <p>Occasional notes and an archive of things figured out along the way.</p>
+    </div>
+    <ul class="post-list">
+      {% for post in site.posts %}
+      {% assign article_text = post.content | strip_html | strip %}
+      {% if article_text != empty %}
       <li>
-      <!--<span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>-->
-
-        <!-- <h2> -->
-          <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-        <!-- </h2> -->
+        <a href="{{ post.url | relative_url }}">
+          <span class="post-list-title">{{ post.title | escape }}</span>
+          <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+        </a>
       </li>
-    {% endfor %}
-  </ul>
-
-  
-
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
 </div>

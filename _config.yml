@@ -8,7 +8,7 @@
 # Site settings
 title: Johan Hammar
 email: johan.hammar@gmail.com
-description: 
+description: "Johan Hammar, a software engineer in Sweden. Notes on platform engineering, home automation, and things I learn along the way."
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://johanhammar.se"
 enforce_ssl: "johanhammar.se"
@@ -27,8 +27,25 @@ author:
         twitter: johanh
         github: johanhammar
 
+navigation:
+  - title: Now
+    url: /now/
+  - title: Uses
+    url: /uses/
+  - title: Books
+    url: /books/
+  - title: Contact
+    url: /contact/
+
 # Build settings
 markdown: kramdown
+exclude:
+  - compose.yaml
+  - Gemfile
+  - Gemfile.lock
+  - mise.toml
+  - README.md
+  - vendor
 
 plugins:
   - jemoji

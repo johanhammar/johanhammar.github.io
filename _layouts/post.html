@@ -1,15 +1,22 @@
 ---
 layout: default
 ---
-<article class="post" itemscope itemtype="http://schema.org/BlogPosting">
-
+<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
   <header class="post-header">
-    <h1 class="post-title" itemprop="name headline">{{ page.title }}</h1>
-    <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%b %-d, %Y" }}</time>{% if page.author %} • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">{{ page.author }}</span></span>{% endif %}</p>
+    <h1 class="post-title" itemprop="headline">{{ page.title | escape }}</h1>
+    <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%B %-d, %Y' }}</time>{% if page.author %} · {{ page.author | escape }}{% endif %}</p>
   </header>
-
+  {% assign post_year = page.date | date: '%Y' | plus: 0 %}
+  {% assign current_year = site.time | date: '%Y' | plus: 0 %}
+  {% assign age = current_year | minus: post_year %}
+  {% if age >= 3 %}<aside class="archive-note">From the archive: this post was written in {{ post_year }}. Software, links, and instructions may have changed since then.</aside>{% endif %}
   <div class="post-content" itemprop="articleBody">
-    {{ content }}
+    {% assign article_text = content | strip_html | strip %}
+    {% if article_text != empty %}
+    {{ content | replace: '<pre', '<pre tabindex="0"' }}
+    {% else %}
+    <p>There isn’t any article text published for this entry.</p>
+    {% endif %}
   </div>
-
+  <p class="back-link"><a href="{{ '/' | relative_url }}#writing">← All writing</a></p>
 </article>

@@ -1,0 +1,37 @@
+services:
+  site:
+    # The full Ruby image includes the compiler needed by native gems.
+    image: ruby:3.3.14
+    init: true
+    # Sass caches and other runtime files belong outside the read-only source.
+    working_dir: /tmp
+    environment:
+      JEKYLL_ENV: development
+      BUNDLE_GEMFILE: /srv/jekyll/Gemfile
+      BUNDLE_PATH: /usr/local/bundle
+      BUNDLE_APP_CONFIG: /usr/local/bundle
+      BUNDLE_FROZEN: "true"
+      BUNDLE_JOBS: "4"
+      BUNDLE_RETRY: "3"
+    volumes:
+      - .:/srv/jekyll:ro
+      - gems:/usr/local/bundle
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:35729:35729"
+    command:
+      - /bin/bash
+      - -euc
+      - |
+        bundle check || bundle install
+        exec bundle exec jekyll serve \
+          --source /srv/jekyll \
+          --host 0.0.0.0 \
+          --port 4000 \
+          --destination /tmp/jekyll-site \
+          --livereload \
+          --livereload-port 35729 \
+          --force_polling
+
+volumes:
+  gems:
